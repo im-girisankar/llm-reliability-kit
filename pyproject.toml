@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-reliability-kit"
+version = "0.1.0"
+description = "Black-box reliability, eval metrics, and guardrails for LLM outputs — the deployable counterpart to activation-probing hallucination detection."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Girisankar G", email = "claude.marketing@cabotsolutions.com" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+llm = ["openai>=1.0"]
+embeddings = ["sentence-transformers>=2.0"]
+tracing = ["langfuse>=2.0"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+llmrk = "llm_reliability_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

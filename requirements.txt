@@ -1,0 +1,12 @@
+# Core dependency — required
+numpy>=1.24
+
+# Optional extras — install as needed:
+# pip install llm-reliability-kit[llm]         -> openai
+# pip install llm-reliability-kit[embeddings]  -> sentence-transformers
+# pip install llm-reliability-kit[tracing]     -> langfuse
+# pip install llm-reliability-kit[dev]         -> pytest, ruff
+
+# openai>=1.0
+# sentence-transformers>=2.0
+# langfuse>=2.0
