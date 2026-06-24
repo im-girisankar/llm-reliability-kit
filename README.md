@@ -161,6 +161,34 @@ Answer sentences are split and each is checked for lexical containment in the pr
 Default support check: **normalized containment** — deterministic, zero-dep.
 Upgrade path: pass a pluggable `support_fn(sentence, context) -> bool` — e.g. wrapping an NLI model.
 
+#### NLI backend (optional — semantic faithfulness)
+
+The default lexical backend cannot detect paraphrase, implication, or negation.  For production RAG pipelines, plug in the built-in NLI backend backed by a `cross-encoder/nli-deberta-v3-small` model:
+
+```bash
+pip install "llm-reliability-kit[nli]"
+```
+
+```python
+from llm_reliability_kit.faithfulness import faithfulness_score
+from llm_reliability_kit.nli import make_nli_support_fn, make_support_fn
+
+# Option 1 — direct NLI factory
+support_fn = make_nli_support_fn(threshold=0.5)
+score = faithfulness_score(answer, context, support_fn=support_fn)
+
+# Option 2 — unified backend factory
+support_fn = make_support_fn("nli", threshold=0.5)
+score = faithfulness_score(answer, context, support_fn=support_fn)
+
+# Option 3 — custom model
+support_fn = make_nli_support_fn(model="cross-encoder/nli-deberta-v3-xsmall", threshold=0.5)
+```
+
+The NLI model is loaded **lazily** — no import overhead unless you call these helpers.  If `sentence_transformers` is not installed, a clear `ImportError` is raised with the install command.
+
+You can also use `make_support_fn("lexical", threshold=0.25)` to get the default lexical backend as an explicit object, so both backends share the same interface.
+
 ### Hallucination Risk Index (HRI)
 
 Weighted combination of consistency risk and unfaithfulness.  Single deployable number you can threshold.
@@ -184,6 +212,7 @@ Weighted combination of consistency risk and unfaithfulness.  Single deployable 
 
 ```bash
 pip install "llm-reliability-kit[llm]"          # openai — real model calls
+pip install "llm-reliability-kit[nli]"          # sentence-transformers — NLI faithfulness backend
 pip install "llm-reliability-kit[embeddings]"   # sentence-transformers — semantic similarity
 pip install "llm-reliability-kit[tracing]"      # langfuse — observability
 pip install "llm-reliability-kit[dev]"          # pytest, ruff — development

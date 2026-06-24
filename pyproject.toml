@@ -15,6 +15,7 @@ dependencies = ["numpy>=1.24"]
 [project.optional-dependencies]
 llm = ["openai>=1.0"]
 embeddings = ["sentence-transformers>=2.0"]
+nli = ["sentence-transformers>=2"]
 tracing = ["langfuse>=2.0"]
 dev = ["pytest>=7.0", "ruff>=0.4"]
 

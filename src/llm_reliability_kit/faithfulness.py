@@ -21,10 +21,24 @@ NLI-based faithfulness, pass a *support_fn* that wraps an NLI model.
 Pluggable NLI backend (optional, lazy import)
 ----------------------------------------------
 If you pass a *support_fn*, it receives ``(sentence: str, context: str) -> bool``
-and should return True if the sentence is entailed by the context.  The default
-NLI wrapper (not imported here) is in the optional extras.  Heavy dependencies
-(e.g., ``transformers``) are never imported at module level — they are
-loaded lazily only when explicitly requested.
+and should return True if the sentence is entailed by the context.
+
+To use the built-in NLI backend (requires ``pip install 'llm-reliability-kit[nli]'``):
+
+    from llm_reliability_kit.nli import make_nli_support_fn
+    support_fn = make_nli_support_fn(threshold=0.5)
+    score = faithfulness_score(answer, context, support_fn=support_fn)
+
+Or use the unified factory to select the backend by name:
+
+    from llm_reliability_kit.nli import make_support_fn
+    # lexical (default, zero-dep):
+    support_fn = make_support_fn("lexical", threshold=0.25)
+    # NLI (requires sentence-transformers):
+    support_fn = make_support_fn("nli", threshold=0.5)
+
+Heavy dependencies (e.g., ``sentence_transformers``) are never imported at
+module level — they are loaded lazily only when explicitly requested.
 """
 
 from __future__ import annotations
